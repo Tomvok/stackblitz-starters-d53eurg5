@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gastro Atelier - Digitales Handwerk</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍴</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* Schriftarten Zuweisung */
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .font-sans { font-family: 'Inter', sans-serif; }
+        
+        /* Weiches Scrollen */
+        html { scroll-behavior: smooth; }
+        
+        /* Blob Animation */
+        .animate-blob { animation: blob 7s infinite; }
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+    </style>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            200: '#fde68a',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-white selection:bg-amber-100 selection:text-amber-900">
+
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-sm border-b border-stone-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#" class="flex items-center group no-underline">
+                    <span class="font-serif text-2xl font-bold tracking-tight text-slate-900 group-hover:text-amber-700 transition-colors">
+                        GASTRO<span class="text-amber-700 italic">ATELIER</span>
+                    </span>
+                </a>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#philosophie" class="text-sm font-medium text-slate-600 hover:text-amber-700 transition">Philosophie</a>
+                    <a href="#leistungen" class="text-sm font-medium text-slate-600 hover:text-amber-700 transition">Leistungen</a>
+                    <a href="#preise" class="text-sm font-medium text-slate-600 hover:text-amber-700 transition">Preise</a>
+                    <a href="#kontakt" class="px-6 py-2.5 bg-slate-900 text-white text-sm font-medium rounded-sm hover:bg-slate-800 transition shadow-lg transform hover:-translate-y-0.5">
+                        Termin vereinbaren
+                    </a>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMenu()" class="text-slate-900 focus:outline-none p-2 hover:bg-slate-100 rounded-sm">
+                        <i data-lucide="menu" id="menu-icon"></i>
+                        <i data-lucide="x" id="close-icon" class="hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-stone-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-4 pb-6 space-y-4">
+                <a href="#philosophie" onclick="toggleMenu()" class="block text-base font-medium text-slate-700 hover:text-amber-700 py-2 border-b border-stone-50">Philosophie</a>
+                <a href="#leistungen" onclick="toggleMenu()" class="block text-base font-medium text-slate-700 hover:text-amber-700 py-2 border-b border-stone-50">Leistungen</a>
+                <a href="#preise" onclick="toggleMenu()" class="block text-base font-medium text-slate-700 hover:text-amber-700 py-2 border-b border-stone-50">Preise</a>
+                <a href="#kontakt" onclick="toggleMenu()" class="block w-full text-center px-6 py-3 bg-slate-900 text-white font-medium rounded-sm mt-4 active:bg-slate-800">
+                    Termin vereinbaren
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 bg-slate-900 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+            <div class="absolute top-0 right-0 w-full md:w-1/2 h-full bg-gradient-to-l from-amber-900 to-transparent"></div>
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Edles Restaurant Ambiente" class="w-full h-full object-cover grayscale mix-blend-overlay">
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block py-1 px-3 rounded-full bg-amber-900/30 border border-amber-700/50 text-amber-500 text-xs font-semibold tracking-wider uppercase mb-6 animate-pulse">
+                Für gehobene Ansprüche
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-8 leading-tight">
+                Ihr Restaurant. <br/>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-600 italic">
+                    Meisterhaft inszeniert.
+                </span>
+            </h1>
+            
+            <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-slate-300 font-light leading-relaxed">
+                <strong class="text-white font-medium">Keine Experimente. Kein 08/15.</strong><br class="hidden md:block" />
+                Wir bieten Ihnen die Ruhe, die Sie im Tagesgeschäft brauchen. Während Sie kochen, sorgen wir im Hintergrund für einen makellosen digitalen Auftritt.
+                <span class="block mt-6 text-amber-500 font-serif text-2xl md:text-3xl italic">einfach Perfektion, die für Sie arbeitet.</span>
+            </p>
+
+            <div class="mt-10 flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#preise" class="px-8 py-4 bg-amber-700 text-white font-medium rounded-sm hover:bg-amber-600 transition shadow-xl shadow-amber-900/20 flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                    Angebot ansehen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#philosophie" class="px-8 py-4 bg-transparent border border-slate-600 text-slate-300 font-medium rounded-sm hover:bg-white/5 transition flex items-center justify-center hover:text-white hover:border-slate-400">
+                    Unsere Philosophie
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="philosophie" class="py-20 bg-stone-50 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-serif font-bold text-slate-900 mb-6">
+                        Sie kümmern sich um die Küche.<br/>
+                        Wir kümmern uns um den Rest.
+                    </h2>
+                    <div class="space-y-6 text-slate-600 text-lg leading-relaxed">
+                        <p>Ein hervorragendes Menü nützt nichts, wenn niemand davon weiß. Doch zwischen Einkauf, Personalplanung und Küche bleibt oft keine Zeit für Website-Pflege.</p>
+                        <p><strong>Hier kommt das Gastro Atelier ins Spiel.</strong></p>
+                        <p>Wir verstehen uns als Handwerker für Ihren digitalen Auftritt. Mit Handschlag-Qualität und modernster Technik sorgen wir dafür, dass Ihr Online-Auftritt dem Niveau Ihrer Küche entspricht.</p>
+                        
+                        <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-center gap-3"><div class="p-2 bg-amber-100 rounded-full text-amber-700"><i data-lucide="check" class="w-5 h-5"></i></div> <span class="font-medium text-slate-900">Ein Ansprechpartner</span></div>
+                            <div class="flex items-center gap-3"><div class="p-2 bg-amber-100 rounded-full text-amber-700"><i data-lucide="check" class="w-5 h-5"></i></div> <span class="font-medium text-slate-900">Festpreis-Garantie</span></div>
+                            <div class="flex items-center gap-3"><div class="p-2 bg-amber-100 rounded-full text-amber-700"><i data-lucide="check" class="w-5 h-5"></i></div> <span class="font-medium text-slate-900">Änderungen in 24h</span></div>
+                            <div class="flex items-center gap-3"><div class="p-2 bg-amber-100 rounded-full text-amber-700"><i data-lucide="check" class="w-5 h-5"></i></div> <span class="font-medium text-slate-900">Druck & Digital</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-amber-100 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Chef working on details" class="relative rounded-sm shadow-2xl grayscale transition hover:grayscale-0 duration-700">
+                    
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 shadow-xl border border-stone-100 max-w-xs z-10">
+                        <p class="font-serif italic text-lg text-slate-800">"Endlich sieht unser Restaurant im Netz so gut aus, wie es schmeckt."</p>
+                        <p class="text-sm text-amber-700 mt-2 font-bold uppercase tracking-wider">- Giovanni R., Inhaber</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen" class="py-20 bg-white scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-sm font-bold text-amber-700 uppercase tracking-widest mb-2">Unser Handwerk</h2>
+                <h3 class="text-3xl md:text-4xl font-serif font-bold text-slate-900">Alles aus einer Manufaktur</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group p-8 border border-stone-100 hover:border-amber-200 bg-white hover:shadow-xl transition-all duration-300 rounded-sm">
+                    <div class="w-14 h-14 bg-slate-50 text-slate-900 group-hover:bg-amber-700 group-hover:text-white flex items-center justify-center rounded-sm transition-colors duration-300 mb-6">
+                        <i data-lucide="globe" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Webseite & Technik</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Keine Baukasten-Optik. Wir erstellen eine maßgeschneiderte, mobil-optimierte Webseite, die Ihre Gäste sofort zur Reservierung führt. Inklusive Hosting, Domain und Sicherheit.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2 border-t border-stone-100 pt-4">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Perfekt auf allen Geräten</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Google Optimierung (SEO)</li>
+                    </ul>
+                </div>
+
+                <div class="group p-8 border border-stone-100 hover:border-amber-200 bg-white hover:shadow-xl transition-all duration-300 rounded-sm relative">
+                   <div class="absolute top-0 right-0 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 uppercase tracking-wide">Im Paket Inklusive</div>
+                    <div class="w-14 h-14 bg-slate-50 text-slate-900 group-hover:bg-amber-700 group-hover:text-white flex items-center justify-center rounded-sm transition-colors duration-300 mb-6">
+                        <i data-lucide="camera" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Fotografie & Design</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Wir essen mit den Augen. Wir kommen persönlich vorbei und setzen Ihre Gerichte und Räumlichkeiten professionell in Szene. Dazu gestalten wir Ihre Speisekarte neu.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2 border-t border-stone-100 pt-4">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Profi-Shooting vor Ort</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Hochwertiges Kartendesign</li>
+                    </ul>
+                </div>
+
+                <div class="group p-8 border border-stone-100 hover:border-amber-200 bg-white hover:shadow-xl transition-all duration-300 rounded-sm">
+                    <div class="w-14 h-14 bg-slate-50 text-slate-900 group-hover:bg-amber-700 group-hover:text-white flex items-center justify-center rounded-sm transition-colors duration-300 mb-6">
+                        <i data-lucide="map-pin" class="w-7 h-7"></i>
+                    </div>
+                    <h4 class="text-xl font-serif font-bold mb-3">Sichtbarkeit & Druck</h4>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Wir sorgen dafür, dass Sie bei Google gefunden werden. Zusätzlich kümmern wir uns um den Druck Ihrer Karten und liefern diese direkt in Ihr Restaurant.
+                    </p>
+                    <ul class="text-sm text-slate-500 space-y-2 border-t border-stone-100 pt-4">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Google Maps Pflege</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 bg-amber-600 rounded-full"></div> Jährlicher Kartennachdruck</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="preise" class="py-24 bg-slate-900 text-white scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 max-w-3xl mx-auto">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6">
+                    Investitionen, <br/>
+                    <span class="text-amber-500">die sich auszahlen.</span>
+                </h2>
+                <p class="text-slate-300 text-lg leading-relaxed">
+                    Vom schnellen Start bis zur totalen Markt-Dominanz. Wählen Sie, wie schnell Sie wachsen wollen.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <div class="bg-slate-800/50 rounded-sm p-8 border border-slate-700 hover:border-slate-600 transition duration-300 flex flex-col h-full opacity-90 hover:opacity-100">
+                    <div class="border-b border-slate-700 pb-6 mb-6">
+                        <h3 class="text-xl font-bold text-white mb-2">Gastro Start</h3>
+                        <p class="text-slate-400 text-sm h-14">Die digitale Visitenkarte. Für Imbisse und Lieferdienste.</p>
+                        <div class="mt-6">
+                            <span class="text-3xl font-serif font-bold text-white">690€</span> <span class="text-slate-500 text-sm">Setup</span>
+                            <div class="text-amber-500 font-medium text-sm mt-1">+ 89€ / Monat</div>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span>Onepager Webseite</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span>Digitale Speisekarte (PDF & QR)</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span>Domain & Hosting inkl.</span></li>
+                    </ul>
+                    <a href="#kontakt" class="block w-full py-3 border border-slate-600 text-white font-medium rounded-sm hover:bg-slate-700 text-center transition mt-auto">
+                        Start wählen
+                    </a>
+                </div>
+
+                <div class="relative bg-white text-slate-900 rounded-sm p-8 lg:p-10 shadow-2xl transform lg:-translate-y-4 border-2 border-amber-600 z-10 flex flex-col h-full">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-amber-600 text-white px-6 py-1 rounded-sm text-sm font-bold uppercase tracking-wider shadow-lg">
+                        Bestseller
+                    </div>
+                    <div class="border-b border-stone-200 pb-6 mb-6 text-center">
+                        <h3 class="text-2xl font-serif font-bold text-slate-900 mb-2">Gastro Pro</h3>
+                        <p class="text-slate-500 text-sm h-14 flex items-center justify-center">Das Rundum-Sorglos Paket. Wir ersetzen Ihre komplette Marketing-Abteilung.</p>
+                        <div class="mt-6">
+                            <span class="text-4xl font-serif font-bold text-slate-900">1.249€</span> <span class="text-slate-500 text-sm">Setup</span>
+                            <div class="text-amber-700 font-bold bg-amber-50 inline-block px-3 py-1 rounded-sm text-sm mt-2">
+                                + 199€ / Monat
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-700 font-medium flex-grow">
+                        <li class="flex items-start gap-3"><div class="bg-amber-100 p-0.5 rounded-full"><i data-lucide="check" class="text-amber-700 w-3.5 h-3.5 shrink-0"></i></div> <span><strong>Profi-Fotoshooting</strong> vor Ort</span></li>
+                        <li class="flex items-start gap-3"><div class="bg-amber-100 p-0.5 rounded-full"><i data-lucide="check" class="text-amber-700 w-3.5 h-3.5 shrink-0"></i></div> <span>Premium Webseite (Mehrseitig)</span></li>
+                        <li class="flex items-start gap-3"><div class="bg-amber-100 p-0.5 rounded-full"><i data-lucide="check" class="text-amber-700 w-3.5 h-3.5 shrink-0"></i></div> <span><strong>30x Speisekarten</strong> (Design & Druck)</span></li>
+                        <li class="flex items-start gap-3"><div class="bg-amber-100 p-0.5 rounded-full"><i data-lucide="check" class="text-amber-700 w-3.5 h-3.5 shrink-0"></i></div> <span><strong>Start-Paket: 500 Flyer</strong></span></li>
+                        <li class="flex items-start gap-3"><div class="bg-amber-100 p-0.5 rounded-full"><i data-lucide="check" class="text-amber-700 w-3.5 h-3.5 shrink-0"></i></div> <span>Google Maps Management</span></li>
+                    </ul>
+                    <a href="#kontakt" class="block w-full py-4 bg-slate-900 text-white font-bold rounded-sm hover:bg-slate-800 shadow-lg text-center transition flex justify-center items-center gap-2 mt-auto">
+                        Pro wählen <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <div class="bg-gradient-to-b from-slate-800 to-slate-900 rounded-sm p-8 border border-amber-900/30 hover:border-amber-700/50 transition duration-300 flex flex-col h-full shadow-xl">
+                    <div class="border-b border-slate-700 pb-6 mb-6">
+                        <h3 class="text-xl font-bold text-amber-500 mb-2 flex items-center gap-2">Gastro Elite <i data-lucide="star" class="w-4 h-4 fill-current"></i></h3>
+                        <p class="text-slate-400 text-sm h-14">Die komplette Transformation. Image-Film, Recruiting & Marken-Aufbau.</p>
+                        <div class="mt-6">
+                            <span class="text-3xl font-serif font-bold text-white">2.449€</span> <span class="text-slate-500 text-sm">Setup</span>
+                            <div class="text-amber-500 font-medium text-sm mt-1">+ 349€ / Monat</div>
+                        </div>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-sm text-slate-300 flex-grow">
+                        <li class="flex items-start gap-3"><i data-lucide="check" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span>Alles aus Gastro Pro</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="video" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span class="text-white font-medium">4K Image-Film (Web & Social)</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="users" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span class="text-white font-medium">Mitarbeiter-Recruiting Seite</span></li>
+                        <li class="flex items-start gap-3"><i data-lucide="layers" class="text-amber-500 w-4 h-4 shrink-0 mt-0.5"></i> <span><strong>4x Jahr Flyer-Service</strong></span></li>
+                    </ul>
+                    <a href="#kontakt" class="block w-full py-3 border border-amber-900/50 text-amber-500 font-medium rounded-sm hover:bg-amber-900/20 text-center transition mt-auto">
+                        Elite anfragen
+                    </a>
+                </div>
+            </div>
+            
+            <p class="text-center text-slate-500 text-sm mt-12">
+                Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Mindestlaufzeit 24 Monate für Setup-Rabatt.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-20 bg-stone-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold text-slate-900">Einblicke in unsere Arbeit</h2>
+                <p class="text-slate-600 mt-4">Ästhetik, die Gäste überzeugt.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row gap-8 items-center justify-center">
+                 <div class="relative group">
+                    <div class="absolute inset-0 bg-black/20 rounded-3xl opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center z-10">
+                        <span class="text-white font-serif italic text-xl">Modernes Webdesign</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mobile Webdesign" class="w-64 rounded-3xl shadow-xl border-8 border-slate-800 relative z-0" />
+                 </div>
+                 
+                 <div class="relative group mt-8 md:mt-0">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center z-10">
+                          <span class="text-white font-serif italic text-xl">Print Design</span>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Speisekarte Design" class="w-80 shadow-2xl rotate-2 hover:rotate-0 transition duration-500 border border-stone-200 bg-white p-2 relative z-0" />
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="bg-slate-900 text-slate-400 py-16 border-t border-slate-800 scroll-mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <span class="font-serif text-2xl font-bold text-white block mb-6">
+                        GASTRO<span class="text-amber-600 italic">ATELIER</span>
+                    </span>
+                    <p class="mb-6 leading-relaxed">
+                        Lassen Sie uns unverbindlich über Ihr Restaurant sprechen. 
+                        Wir finden heraus, wie wir Ihre Tische füllen können.
+                    </p>
+                    <div class="space-y-4">
+                        <a href="tel:+491792317029" class="flex items-center gap-3 text-white hover:text-amber-500 transition group">
+                            <div class="p-2 bg-slate-800 rounded-full group-hover:bg-amber-900/50 transition"><i data-lucide="phone" class="w-4 h-4"></i></div> +49 (0) 179 231 7029
+                        </a>
+                        <a href="mailto:tom.voelker1@icloud.com" class="flex items-center gap-3 text-white hover:text-amber-500 transition group">
+                           <div class="p-2 bg-slate-800 rounded-full group-hover:bg-amber-900/50 transition"><i data-lucide="mail" class="w-4 h-4"></i></div> tom.voelker1@icloud.com
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                   <h4 class="text-white font-bold mb-6 flex items-center gap-2"><div class="w-1 h-6 bg-amber-600"></div> Schnellkontakt</h4>
+                   <form action="https://formsubmit.co/tom.voelker1@icloud.com" method="POST" class="space-y-4">
+                     <input type="hidden" name="_subject" value="Neue Anfrage via Gastro Atelier" />
+                     <input type="text" name="_honey" style="display: none" />
+                     <input type="hidden" name="_next" id="redirect-url" />
+
+                     <input type="text" name="restaurant" placeholder="Name des Restaurants" required 
+                       class="w-full bg-slate-800 border border-slate-700 rounded-sm px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-600 transition focus:bg-slate-800/80" />
+                     
+                     <input type="text" name="telefon" placeholder="Ihre Telefonnummer" required 
+                       class="w-full bg-slate-800 border border-slate-700 rounded-sm px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-amber-600 transition focus:bg-slate-800/80" />
+                     
+                     <button class="w-full bg-amber-700 text-white font-bold py-3 rounded-sm hover:bg-amber-600 transition shadow-lg hover:shadow-amber-900/20">Rückruf anfordern</button>
+                   </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-16 pt-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs text-slate-500">
+                    <div>
+                        <p class="font-bold text-white mb-2 uppercase tracking-wider">Impressum</p>
+                        <p class="mb-1">Angaben gemäß § 5 TMG:</p>
+                        <p>
+                            Gastro Atelier<br>
+                            Inhaber: Tom Völker<br>
+                            Balingerstraße 25<br>
+                            72336 Balingen
+                        </p>
+                        <p class="mt-2">
+                            Kontakt:<br>
+                            Telefon: +49 (0) 179 231 7029<br>
+                            E-Mail: tom.voelker1@icloud.com
+                        </p>
+                    </div>
+
+                    <div>
+                        <p class="font-bold text-white mb-2 uppercase tracking-wider">Datenschutz & Rechtliches</p>
+                        <p class="mb-2">
+                            <strong>Kontaktformular:</strong> Mit der Nutzung des Formulars stimmen Sie zu, dass Ihre Daten (Name, Telefon) zur Kontaktaufnahme gespeichert werden. Die Übertragung erfolgt über den Dienstleister formsubmit.co.
+                        </p>
+                        <p class="mb-2">
+                            <strong>Schriftarten:</strong> Zur ansprechenden Darstellung nutzen wir Schriftarten von Google Fonts.
+                        </p>
+                        <p>
+                            &copy; <span id="year">2025</span> Gastro Atelier. Alle Rechte vorbehalten.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 1. Icons initialisieren
+        lucide.createIcons();
+
+        // 2. Mobile Menu Logic
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menuIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        // 3. Jahr automatisch aktualisieren
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 4. Formular Redirect URL setzen
+        document.getElementById('redirect-url').value = window.location.href;
+    </script>
+</body>
+</html>
